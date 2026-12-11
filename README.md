@@ -1,5 +1,3 @@
-Live Demo:https://policy-app-questions.streamlit.app/
-
 The app reads a PDF page by page with PyMuPDF, so every chunk keeps its page number. Chunks are about 300 words with 50 words of overlap. Each chunk is turned into a vector by a local embedding model, bge-small-en. When a user asks a question, I embed it, find the 4 most similar chunks by cosine similarity, and refuse if the best score is under 0.5. Otherwise I send only those chunks to Gemini with a strict prompt that says to answer from the context only. Gemini returns JSON with the answer, an exact quote and a page. I then check in code that the quote really exists in the retrieved text. If not, I return 'Not found in document.'"
 
 3. Likely questions and answers (Engineering decisions)
